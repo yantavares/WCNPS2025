@@ -1,0 +1,12 @@
+{
+  "model": "lstm",
+  "best_params": {
+    "look_back": 36,
+    "lstm_units": 155,
+    "dropout": 0.23377567637264732,
+    "batch_size": 64
+  },
+  "best_mape": 4.861350095960123,
+  "n_trials": 72,
+  "timestamp": "2025-09-17T01:07:12.957911"
+}

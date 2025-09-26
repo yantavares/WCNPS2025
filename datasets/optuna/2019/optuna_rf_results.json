@@ -1,0 +1,13 @@
+{
+  "model": "random_forest",
+  "best_params": {
+    "n_estimators": 1000,
+    "max_depth": 32,
+    "min_samples_split": 4,
+    "min_samples_leaf": 5,
+    "max_features": "sqrt"
+  },
+  "best_mape": 4.78353657020632,
+  "n_trials": 100,
+  "timestamp": "2025-09-16T18:14:58.113737"
+}

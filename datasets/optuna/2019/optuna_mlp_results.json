@@ -1,0 +1,19 @@
+{
+  "model": "mlp",
+  "best_params": {
+    "n_layers": 5,
+    "dropout": 0.2279597768888012,
+    "learning_rate": 0.005488623687841427,
+    "batch_size": 128,
+    "activation": "tanh",
+    "layer_1_size": 275,
+    "layer_2_size": 219,
+    "layer_3_size": 175,
+    "layer_4_size": 110,
+    "layer_5_size": 47
+  },
+  "best_mape": 4.643049009060941,
+  "n_trials": 82,
+  "timestamp": "2025-09-16T20:15:39.114266",
+  "framework": "tensorflow_keras"
+}
