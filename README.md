@@ -29,15 +29,7 @@ WCNPS2025/
 │       │   ├── optuna_lstm_results.json
 │       │   ├── optuna_mlp_results.json
 │       │   └── optuna_rf_results.json
-│       ├── 2021/
-│       │   ├── optuna_lstm_results.json
-│       │   ├── optuna_mlp_results.json
-│       │   ├── optuna_rf_results.json
-│       │   └── optuna_results_final.json
-│       └── 2023/
-│           ├── optuna_lstm_results.json
-│           ├── optuna_mlp_results.json
-│           └── optuna_rf_results.json
+│       ├── ...
 │
 ├── # Model Predictions and Results
 ├── data/
