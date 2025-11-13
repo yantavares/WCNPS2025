@@ -126,10 +126,10 @@ MODE COMPARISONS (BASIC vs FULL)
 ================================================================================
 
 
-2019 - RF:
-  BASIC MAE: 2138.73
-  FULL MAE:  1745.14
-  Change: +18.4%
+2019 - LSTM:
+  BASIC MAE: 2434.04
+  FULL MAE:  1653.06
+  Change: +32.1%
   Wilcoxon: 0.0000 ***
   Winner: FULL
 
@@ -140,26 +140,12 @@ MODE COMPARISONS (BASIC vs FULL)
   Wilcoxon: 0.0000 ***
   Winner: FULL
 
-2019 - LSTM:
-  BASIC MAE: 2434.04
-  FULL MAE:  1653.06
-  Change: +32.1%
+2019 - RF:
+  BASIC MAE: 2138.73
+  FULL MAE:  1745.14
+  Change: +18.4%
   Wilcoxon: 0.0000 ***
   Winner: FULL
-
-2021 - RF:
-  BASIC MAE: 3439.72
-  FULL MAE:  2712.99
-  Change: +21.1%
-  Wilcoxon: 0.0000 ***
-  Winner: FULL
-
-2021 - MLP:
-  BASIC MAE: 3533.51
-  FULL MAE:  3787.92
-  Change: -7.2%
-  Wilcoxon: 0.0000 ***
-  Winner: BASIC
 
 2021 - LSTM:
   BASIC MAE: 3459.33
@@ -168,10 +154,24 @@ MODE COMPARISONS (BASIC vs FULL)
   Wilcoxon: 0.0000 ***
   Winner: BASIC
 
-2023 - RF:
-  BASIC MAE: 3508.13
-  FULL MAE:  3307.58
-  Change: +5.7%
+2021 - MLP:
+  BASIC MAE: 3533.51
+  FULL MAE:  3787.92
+  Change: -7.2%
+  Wilcoxon: 0.0000 ***
+  Winner: BASIC
+
+2021 - RF:
+  BASIC MAE: 3439.72
+  FULL MAE:  2712.99
+  Change: +21.1%
+  Wilcoxon: 0.0000 ***
+  Winner: FULL
+
+2023 - LSTM:
+  BASIC MAE: 3407.25
+  FULL MAE:  2771.09
+  Change: +18.7%
   Wilcoxon: 0.0000 ***
   Winner: FULL
 
@@ -182,9 +182,9 @@ MODE COMPARISONS (BASIC vs FULL)
   Wilcoxon: 0.0000 ***
   Winner: FULL
 
-2023 - LSTM:
-  BASIC MAE: 3407.25
-  FULL MAE:  2771.09
-  Change: +18.7%
+2023 - RF:
+  BASIC MAE: 3508.13
+  FULL MAE:  3307.58
+  Change: +5.7%
   Wilcoxon: 0.0000 ***
   Winner: FULL
