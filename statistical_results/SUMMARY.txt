@@ -53,35 +53,35 @@ RF vs LSTM:
 ----------------------------------------
 
 MLP vs RF:
-  MAE: 4292.02 vs 3606.32 (16.0% diff)
-  Wilcoxon: 0.0000 ***
+  MAE: 3533.51 vs 3439.72 (2.7% diff)
+  Wilcoxon: 0.0145 *
   Winner: RF
 
 MLP vs LSTM:
-  MAE: 4292.02 vs 3459.33 (19.4% diff)
-  Wilcoxon: 0.0000 ***
+  MAE: 3533.51 vs 3459.33 (2.1% diff)
+  Wilcoxon: 0.5534 ns
   Winner: LSTM
 
 RF vs LSTM:
-  MAE: 3606.32 vs 3459.33 (4.1% diff)
-  Wilcoxon: 0.0000 ***
-  Winner: LSTM
+  MAE: 3439.72 vs 3459.33 (0.6% diff)
+  Wilcoxon: 0.0046 **
+  Winner: RF
 
 2021 - FULL Mode
 ----------------------------------------
 
 MLP vs RF:
-  MAE: 4096.78 vs 2912.85 (28.9% diff)
+  MAE: 3787.92 vs 2712.99 (28.4% diff)
   Wilcoxon: 0.0000 ***
   Winner: RF
 
 MLP vs LSTM:
-  MAE: 4096.78 vs 3990.76 (2.6% diff)
-  Wilcoxon: 0.0160 *
-  Winner: LSTM
+  MAE: 3787.92 vs 3990.76 (5.1% diff)
+  Wilcoxon: 0.0000 ***
+  Winner: MLP
 
 RF vs LSTM:
-  MAE: 2912.85 vs 3990.76 (27.0% diff)
+  MAE: 2712.99 vs 3990.76 (32.0% diff)
   Wilcoxon: 0.0000 ***
   Winner: RF
 
@@ -126,13 +126,6 @@ MODE COMPARISONS (BASIC vs FULL)
 ================================================================================
 
 
-2019 - LSTM:
-  BASIC MAE: 2434.04
-  FULL MAE:  1653.06
-  Change: +32.1%
-  Wilcoxon: 0.0000 ***
-  Winner: FULL
-
 2019 - RF:
   BASIC MAE: 2138.73
   FULL MAE:  1745.14
@@ -147,33 +140,33 @@ MODE COMPARISONS (BASIC vs FULL)
   Wilcoxon: 0.0000 ***
   Winner: FULL
 
+2019 - LSTM:
+  BASIC MAE: 2434.04
+  FULL MAE:  1653.06
+  Change: +32.1%
+  Wilcoxon: 0.0000 ***
+  Winner: FULL
+
+2021 - RF:
+  BASIC MAE: 3439.72
+  FULL MAE:  2712.99
+  Change: +21.1%
+  Wilcoxon: 0.0000 ***
+  Winner: FULL
+
+2021 - MLP:
+  BASIC MAE: 3533.51
+  FULL MAE:  3787.92
+  Change: -7.2%
+  Wilcoxon: 0.0000 ***
+  Winner: BASIC
+
 2021 - LSTM:
   BASIC MAE: 3459.33
   FULL MAE:  3990.76
   Change: -15.4%
   Wilcoxon: 0.0000 ***
   Winner: BASIC
-
-2021 - RF:
-  BASIC MAE: 3606.32
-  FULL MAE:  2912.85
-  Change: +19.2%
-  Wilcoxon: 0.0000 ***
-  Winner: FULL
-
-2021 - MLP:
-  BASIC MAE: 4292.02
-  FULL MAE:  4096.78
-  Change: +4.5%
-  Wilcoxon: 0.0000 ***
-  Winner: FULL
-
-2023 - LSTM:
-  BASIC MAE: 3407.25
-  FULL MAE:  2771.09
-  Change: +18.7%
-  Wilcoxon: 0.0000 ***
-  Winner: FULL
 
 2023 - RF:
   BASIC MAE: 3508.13
@@ -186,5 +179,12 @@ MODE COMPARISONS (BASIC vs FULL)
   BASIC MAE: 3356.70
   FULL MAE:  2896.64
   Change: +13.7%
+  Wilcoxon: 0.0000 ***
+  Winner: FULL
+
+2023 - LSTM:
+  BASIC MAE: 3407.25
+  FULL MAE:  2771.09
+  Change: +18.7%
   Wilcoxon: 0.0000 ***
   Winner: FULL

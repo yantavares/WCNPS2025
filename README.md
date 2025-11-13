@@ -115,24 +115,19 @@ Validate model results using rigorous statistical tests:
 python statistical_validation.py
 ```
 
-This **automatically**:
-- ✓ Finds all prediction files in `data/*_optuna/`
-- ✓ Compares models statistically (Wilcoxon signed-rank + paired t-test)
-- ✓ Tests BASIC vs FULL mode effectiveness
-- ✓ Generates clear reports and visualizations
+This script automatically performs:
+- Identification of all prediction files in `data/*_optuna/`
+- Statistical model comparison using Wilcoxon signed-rank and paired t-tests
+- Evaluation of BASIC vs FULL mode effectiveness
+- Generation of comprehensive reports and visualizations
 
-**Output** (in `statistical_results/`):
-- `SUMMARY.txt` - Easy-to-read results summary
-- `model_comparisons.csv` - Detailed statistical data
-- `mode_comparisons.csv` - BASIC vs FULL analysis
-- `mae_comparison.png` - Visual comparison charts
-- `mode_improvement.png` - Feature impact visualization
-
-**Key Findings from Validation**:
-- 🏆 **Random Forest (FULL)** achieves best overall performance (MAE: 1431 in 2019, 2632 in 2021)
-- ✅ **FULL features** improve all models in 2019 and 2023 (p < 0.001)
-- ⚠️ **2021 anomaly**: Neural networks perform worse with FULL features (overfitting suspected)
-- 📊 All differences validated with p < 0.001 (highly significant)
+**Output files** (saved in `statistical_results/`):
+- `SUMMARY.txt` - Concise summary of statistical test results
+- `README.md` - Comprehensive analysis report with interpretations
+- `model_comparisons.csv` - Detailed pairwise comparison data
+- `mode_comparisons.csv` - BASIC vs FULL mode analysis
+- `mae_comparison.png/pdf` - Visual comparison of model performance
+- `mode_improvement.png/pdf` - Feature impact visualization
 
 ## Models Implemented
 

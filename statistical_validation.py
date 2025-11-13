@@ -25,8 +25,8 @@ sns.set_style("whitegrid")
 def load_all_predictions():
     """
     Automatically load all prediction files.
-    - For 2021: ALL models from data/{year}/basic/ or data/{year}/full/ (non-optuna)
-    - For other years: ALL models from data/*_optuna/ directories
+    - MLP and RF: ALWAYS from data/*_optuna/ directories
+    - LSTM: from data/*_optuna/ (except 2021, which uses non-optuna folder)
     - Real values ALWAYS loaded from datasets/data_total.csv for accurate comparison
     - Applies 36-point offset correction in calculate_metrics function
     """
@@ -50,7 +50,7 @@ def load_all_predictions():
     files = glob.glob(pattern)
     
     if not files:
-        print("❌ No prediction files found!")
+        print("ERROR: No prediction files found!")
         print(f"   Looking for: {pattern}")
         return None
     
@@ -88,7 +88,7 @@ def load_all_predictions():
                 test_end_idx = idx
         
         if train_end_idx is None or test_end_idx is None:
-            print(f"  ⚠️  Could not find temporal periods for {year}, skipping")
+            print(f"  WARNING: Could not find temporal periods for {year}, skipping")
             continue
         
         # Extract real values for test period
@@ -100,25 +100,11 @@ def load_all_predictions():
         # DON'T apply offset to dataframe - we'll apply it in calculate_metrics
         # This matches the behavior of matplotlib_model_analysis.py
         
-        # For 2021, load ALL models from non-optuna folder
+        # For 2021, load ONLY LSTM from non-optuna folder
+        lstm_source = "optuna"
+        
         if year == "2021":
-            # Load RF
-            rf_file = f"data/{year}/{mode_folder}/predictions_rf_{mode_folder}_{year}.csv"
-            if os.path.exists(rf_file):
-                df_rf = pd.read_csv(rf_file)
-                if 'value' in df_rf.columns:
-                    df_optuna['pred_randomforest'] = df_rf['value'].values[:len(df_optuna)]
-                    print(f"  → RF loaded from non-optuna")
-            
-            # Load MLP (perceptron)
-            mlp_file = f"data/{year}/{mode_folder}/predictions_perceptron_{mode_folder}_{year}.csv"
-            if os.path.exists(mlp_file):
-                df_mlp = pd.read_csv(mlp_file)
-                if 'value' in df_mlp.columns:
-                    df_optuna['pred_mlp'] = df_mlp['value'].values[:len(df_optuna)]
-                    print(f"  → MLP loaded from non-optuna")
-            
-            # Load LSTM
+            # Load LSTM only
             lstm_file = f"data/{year}/{mode_folder}/predictions_lstm_{mode_folder}_{year}.csv"
             if os.path.exists(lstm_file):
                 df_lstm = pd.read_csv(lstm_file)
@@ -128,11 +114,8 @@ def load_all_predictions():
                     padding = np.full(OFFSET, np.nan)
                     lstm_values = np.concatenate([padding, df_lstm['value'].values])
                     df_optuna['pred_lstm'] = lstm_values[:len(df_optuna)]
-                    print(f"  → LSTM loaded from non-optuna (with {OFFSET} NaN padding)")
-            
-            lstm_source = "non-optuna (ALL models)"
-        else:
-            lstm_source = "optuna"
+                    lstm_source = "non-optuna (LSTM only)"
+                    print(f"  [LSTM] Loaded from non-optuna (with {OFFSET} NaN padding)")
         
         # Get model columns
         model_cols = [col for col in df_optuna.columns if 'pred_' in col.lower()]
@@ -148,7 +131,7 @@ def load_all_predictions():
             'offset_applied': OFFSET
         }
         
-        print(f"  ✓ {year} {mode:5s} | {len(df_optuna):,} rows | Models: {', '.join(model_cols)} | LSTM: {lstm_source} | Offset will be applied in metrics")
+        print(f"  [{year} {mode:5s}] {len(df_optuna):,} rows | Models: {', '.join(model_cols)} | Source: {lstm_source} | Offset will be applied in metrics")
     
     print()
     return all_data
@@ -227,7 +210,7 @@ def analyze_single_config(data_info):
     
     # Check for real column
     if 'real' not in df.columns:
-        print("❌ No 'real' column found!")
+        print("ERROR: No 'real' column found!")
         return None
     
     real = df['real'].values
@@ -245,7 +228,7 @@ def analyze_single_config(data_info):
                   f"RMSE: {metrics['rmse']:8.2f} | MAPE: {metrics['mape']:6.2f}%")
     
     if len(results) < 2:
-        print("\n⚠️  Need at least 2 models for comparison")
+        print("\nWARNING: Need at least 2 models for comparison")
         return results
     
     # Pairwise comparisons
@@ -283,9 +266,9 @@ def analyze_single_config(data_info):
             print(f"  t-test p-value:   {format_pvalue(t_pval)}")
             
             if w_pval is not None and w_pval < 0.05:
-                print(f"  → {better} is SIGNIFICANTLY better (p < 0.05) ✓")
+                print(f"  Result: {better} is SIGNIFICANTLY better (p < 0.05)")
             else:
-                print(f"  → No significant difference")
+                print(f"  Result: No significant difference")
             print()
             
             comparisons.append({
@@ -320,7 +303,7 @@ def compare_modes(all_data):
         full_key = f"{year}_FULL"
         
         if basic_key not in all_data or full_key not in all_data:
-            print(f"⚠️  {year}: Missing BASIC or FULL mode, skipping")
+            print(f"WARNING: {year}: Missing BASIC or FULL mode, skipping")
             continue
         
         print(f"\nYear {year}:")
@@ -365,9 +348,9 @@ def compare_modes(all_data):
             print(f"  Wilcoxon p-value: {format_pvalue(w_pval)}")
             
             if w_pval is not None and w_pval < 0.05:
-                print(f"  → {better_mode} is SIGNIFICANTLY better (p < 0.05) ✓")
+                print(f"  Result: {better_mode} is SIGNIFICANTLY better (p < 0.05)")
             else:
-                print(f"  → No significant difference")
+                print(f"  Result: No significant difference")
             
             mode_comparisons.append({
                 'year': year,
@@ -439,7 +422,7 @@ def create_visualizations(all_analysis, mode_comparisons, output_dir='statistica
     plt.tight_layout()
     plt.savefig(f'{output_dir}/mae_comparison.png', dpi=300, bbox_inches='tight')
     plt.savefig(f'{output_dir}/mae_comparison.pdf', bbox_inches='tight')
-    print(f"✓ Saved: {output_dir}/mae_comparison.png")
+    print(f"Saved: {output_dir}/mae_comparison.png")
     plt.close()
     
     # Plot 2: Mode Improvement
@@ -476,7 +459,7 @@ def create_visualizations(all_analysis, mode_comparisons, output_dir='statistica
         plt.tight_layout()
         plt.savefig(f'{output_dir}/mode_improvement.png', dpi=300, bbox_inches='tight')
         plt.savefig(f'{output_dir}/mode_improvement.pdf', bbox_inches='tight')
-        print(f"✓ Saved: {output_dir}/mode_improvement.png")
+        print(f"Saved: {output_dir}/mode_improvement.png")
         plt.close()
 
 
@@ -533,7 +516,7 @@ def save_summary(all_analysis, mode_comparisons, output_dir='statistical_results
                 f.write(f"  Wilcoxon: {format_pvalue(comp['wilcoxon_p'])}\n")
                 f.write(f"  Winner: {comp['better_mode']}\n")
     
-    print(f"✓ Saved: {output_dir}/SUMMARY.txt")
+    print(f"Saved: {output_dir}/SUMMARY.txt")
     
     # CSV with all comparisons
     all_comps = []
@@ -543,11 +526,11 @@ def save_summary(all_analysis, mode_comparisons, output_dir='statistical_results
     
     if all_comps:
         pd.DataFrame(all_comps).to_csv(f'{output_dir}/model_comparisons.csv', index=False)
-        print(f"✓ Saved: {output_dir}/model_comparisons.csv")
+        print(f"Saved: {output_dir}/model_comparisons.csv")
     
     if mode_comparisons:
         pd.DataFrame(mode_comparisons).to_csv(f'{output_dir}/mode_comparisons.csv', index=False)
-        print(f"✓ Saved: {output_dir}/mode_comparisons.csv")
+        print(f"Saved: {output_dir}/mode_comparisons.csv")
 
 
 def main():
@@ -568,7 +551,7 @@ def main():
     all_data = load_all_predictions()
     
     if not all_data:
-        print("\n❌ No data found! Exiting.")
+        print("\nERROR: No data found! Exiting.")
         return
     
     # Analyze each configuration
