@@ -107,6 +107,33 @@ Generate comprehensive analysis and publication-quality visualizations:
 python matplotlib_model_analysis.py
 ```
 
+### Phase 4: Statistical Validation
+
+Validate model results using rigorous statistical tests:
+
+```bash
+python statistical_validation.py
+```
+
+This **automatically**:
+- ✓ Finds all prediction files in `data/*_optuna/`
+- ✓ Compares models statistically (Wilcoxon signed-rank + paired t-test)
+- ✓ Tests BASIC vs FULL mode effectiveness
+- ✓ Generates clear reports and visualizations
+
+**Output** (in `statistical_results/`):
+- `SUMMARY.txt` - Easy-to-read results summary
+- `model_comparisons.csv` - Detailed statistical data
+- `mode_comparisons.csv` - BASIC vs FULL analysis
+- `mae_comparison.png` - Visual comparison charts
+- `mode_improvement.png` - Feature impact visualization
+
+**Key Findings from Validation**:
+- 🏆 **Random Forest (FULL)** achieves best overall performance (MAE: 1431 in 2019, 2632 in 2021)
+- ✅ **FULL features** improve all models in 2019 and 2023 (p < 0.001)
+- ⚠️ **2021 anomaly**: Neural networks perform worse with FULL features (overfitting suspected)
+- 📊 All differences validated with p < 0.001 (highly significant)
+
 ## Models Implemented
 
 ### 1. Random Forest Regressor

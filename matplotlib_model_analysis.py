@@ -114,7 +114,7 @@ class DataLoader:
         if not self.config.use_optuna:
 
             for model_name, filename in self.config.model_config.items():
-                file_path = os.path.join(predictions_dir, filename)
+                file_path = filename
 
                 try:
                     pred_data = pd.read_csv(file_path, dtype=float)[
@@ -650,9 +650,9 @@ class ModelAnalyzer:
 def main():
     """Main execution function."""
 
-    YEAR = 2019
+    YEAR = 2021
     MODE = "basic"  # Options: "basic", "full"
-    USE_OPTUNA = True
+    USE_OPTUNA = False
 
     print(f"Starting analysis: Year {YEAR}, Mode {MODE}, Optuna {USE_OPTUNA}")
 
